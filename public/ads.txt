@@ -1,0 +1,9 @@
+# Ads.txt file for Flux News
+# Placeholder for Monetag and Adsterra Publisher ID
+# Format: adsystem domain, publisher ID, type of relationship, certification authority ID
+
+# Example Monetag:
+# monetag.com, 1234567, DIRECT
+
+# Example Adsterra:
+# adsterra.com, 7654321, DIRECT

@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  flux-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flux_news_app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      # Mount the prisma directory to persist the SQLite database (dev.db)
+      # This ensures your articles and user data aren't lost when the container restarts.
+      - flux_db_data:/app/prisma
+    environment:
+      - NODE_ENV=production
+      # Uncomment and configure these for production:
+      # - NEXTAUTH_URL=https://flux.ruangmaju.net
+      # - NEXTAUTH_SECRET=rahasia_super_aman_123
+
+volumes:
+  flux_db_data:
+    name: flux_db_data
