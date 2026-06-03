@@ -9,16 +9,16 @@ services:
     restart: unless-stopped
     ports:
       - "3000:3000"
-    volumes:
-      # Mount the prisma directory to persist the SQLite database (dev.db)
-      # This ensures your articles and user data aren't lost when the container restarts.
-      - flux_db_data:/app/prisma
     environment:
       - NODE_ENV=production
-      # Uncomment and configure these for production:
+      # Ganti konfigurasi di bawah sesuai dengan kredensial MySQL di server Ubuntu Anda
+      # Format: mysql://USER:PASSWORD@HOST:PORT/DATABASE
+      # Jika MySQL berada di jaringan Docker yang sama, gunakan nama containernya (misal 'mysql-db')
+      - DATABASE_URL=mysql://root:password_anda@ip_atau_nama_container_mysql:3306/fluxnews_db
+      
+      # Uncomment dan ganti dengan URL domain Anda:
       # - NEXTAUTH_URL=https://flux.ruangmaju.net
       # - NEXTAUTH_SECRET=rahasia_super_aman_123
 
-volumes:
-  flux_db_data:
-    name: flux_db_data
+# Catatan: Kita tidak lagi menggunakan volumes untuk SQLite karena data sudah tersimpan
+# dengan aman di dalam container MySQL terpisah milik Anda.

@@ -32,7 +32,7 @@ WORKDIR /app
 ENV NODE_ENV production
 ENV NEXT_TELEMETRY_DISABLED 1
 
-# Add openssl for Prisma (SQLite support in Alpine)
+# Add openssl for Prisma
 RUN apk add --no-cache openssl
 
 RUN addgroup --system --gid 1001 nodejs
@@ -49,8 +49,6 @@ COPY --from=builder /app/package.json ./package.json
 # Copy all node_modules since we are running standard `npm start`
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
-
-# Copy prisma directory (including schema and potentially dev.db if baked in initially)
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
 
 USER nextjs
@@ -61,4 +59,5 @@ ENV PORT 3000
 ENV HOSTNAME "0.0.0.0"
 
 # Command to run the application
-CMD ["npm", "start"]
+# Menjalankan migrasi database saat container mulai (opsional namun disarankan untuk production)
+CMD ["sh", "-c", "npx prisma migrate deploy && npm start"]
