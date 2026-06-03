@@ -59,5 +59,5 @@ ENV PORT 3000
 ENV HOSTNAME "0.0.0.0"
 
 # Command to run the application
-# Menjalankan migrasi database saat container mulai (opsional namun disarankan untuk production)
-CMD ["sh", "-c", "npx prisma migrate deploy && npm start"]
+# Menjalankan sinkronisasi skema database saat container mulai
+CMD ["sh", "-c", "npx prisma db push --accept-data-loss && npm start"]
