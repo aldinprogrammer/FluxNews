@@ -1,9 +1,12 @@
+"use client"
 import Link from "next/link"
-import { loginAction } from "./actions"
+import { useActionState } from "react"
+import { loginAction, googleLoginAction } from "./actions"
 import "../auth.css"
-import { signIn } from "@/lib/auth"
 
 export default function LoginPage() {
+  const [state, formAction, isPending] = useActionState(loginAction, null)
+
   return (
     <div className="auth-container">
       <div className="auth-left">
@@ -13,10 +16,20 @@ export default function LoginPage() {
             Simplify your workflow and boost your productivity with Flux News. Get started for free.
           </p>
 
-          <form action={async (formData) => {
-            "use server"
-            await loginAction(formData)
-          }} className="auth-form">
+          {state?.error && (
+            <div style={{ padding: '0.75rem', marginBottom: '1.5rem', backgroundColor: '#fee2e2', color: '#b91c1c', borderRadius: '8px', fontSize: '0.875rem', fontWeight: 500, border: '1px solid #fecaca' }}>
+              {state.error}
+              {state.unverifiedEmail && (
+                <div style={{ marginTop: '0.5rem' }}>
+                  <Link href={`/verify?email=${encodeURIComponent(state.unverifiedEmail)}`} style={{ textDecoration: 'underline', fontWeight: 'bold' }}>
+                    Klik di sini untuk verifikasi OTP
+                  </Link>
+                </div>
+              )}
+            </div>
+          )}
+
+          <form action={formAction} className="auth-form">
             <input 
               type="email" 
               name="email" 
@@ -33,18 +46,15 @@ export default function LoginPage() {
             />
             <Link href="#" className="auth-forgot">Forgot Password?</Link>
             
-            <button type="submit" className="auth-btn">
-              Login
+            <button type="submit" className="auth-btn" disabled={isPending}>
+              {isPending ? "Mengecek kredensial..." : "Login"}
             </button>
           </form>
 
           <div className="auth-divider">or continue with</div>
 
           <div className="social-login">
-            <form action={async () => {
-              "use server"
-              await signIn("google", { redirectTo: "/dashboard" })
-            }}>
+            <form action={googleLoginAction}>
               <button type="submit" className="social-btn" title="Login with Google">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#ffffff"/>

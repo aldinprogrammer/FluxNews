@@ -26,6 +26,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         
         const isPasswordValid = await bcrypt.compare(credentials.password as string, user.password);
         if (!isPasswordValid) return null;
+
+        if (!user.emailVerified) {
+          throw new Error("UNVERIFIED");
+        }
         
         return {
           id: user.id,
