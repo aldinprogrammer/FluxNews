@@ -16,9 +16,15 @@ export async function registerAction(formData: FormData) {
   }
 
   const hashedPassword = await bcrypt.hash(password, 10)
+  const userCount = await prisma.user.count()
 
   await prisma.user.create({
-    data: { name, email, password: hashedPassword }
+    data: { 
+      name, 
+      email, 
+      password: hashedPassword,
+      role: userCount === 0 ? "ADMIN" : "USER"
+    }
   })
 
   redirect("/login")
