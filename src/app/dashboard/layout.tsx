@@ -17,6 +17,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
     where: { id: session.user.id }
   })
 
+  if (!dbUser) {
+    redirect("/api/auth/signout")
+  }
+
   const unreadNotifications = await prisma.notification.findMany({
     where: { userId: session.user.id, read: false },
     orderBy: { createdAt: 'desc' }
