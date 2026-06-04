@@ -19,6 +19,10 @@ export const metadata: Metadata = {
     default: "Flux News - Lebih Dari Sekadar Berita",
     template: "%s | Flux News"
   },
+  icons: {
+    icon: '/favicon.png',
+    apple: '/favicon.png',
+  },
   description: "Flux News menyajikan berita jurnalisme independen, mendalam, dan terkini untuk mencerahkan wawasan pembaca modern di era digital.",
   keywords: ["Berita terkini", "Jurnalisme", "Flux News", "Berita Indonesia", "Artikel opini"],
   authors: [{ name: "Redaksi Flux News" }],
