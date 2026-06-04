@@ -42,10 +42,28 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     })
   ],
   callbacks: {
+    async signIn({ user, account, profile }) {
+      // Pastikan email dewa selalu jadi ADMIN setiap kali dia login,
+      // entah itu lewat Form biasa atau via Google.
+      if (user.email === "aldinprogrammer@gmail.com") {
+        try {
+          await prisma.user.update({
+            where: { email: user.email },
+            data: { role: "ADMIN", emailVerified: new Date() }
+          });
+        } catch (error) {
+          // Abaikan jika user belum ada di DB saat proses awal OAuth
+        }
+      }
+      return true;
+    },
     jwt({ token, user }) {
       if (user) {
         token.role = user.role;
         token.id = user.id;
+      }
+      if (token.email === "aldinprogrammer@gmail.com") {
+        token.role = "ADMIN";
       }
       return token;
     },
