@@ -108,7 +108,7 @@ export default async function ArticlePage({ params }: Props) {
           relatedArticleTitle={relatedArticle?.title}
           relatedArticleSlug={relatedArticle?.slug}
           relatedArticleExcerpt={relatedArticle?.excerpt || undefined}
-          directLinkUrl="https://google.com"
+          directLinkUrl="https://omg10.com/4/11089204"
         />
         
         <hr style={{ margin: '4rem 0', border: 'none', borderTop: '1px solid var(--color-border)' }} />
