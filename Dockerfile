@@ -43,7 +43,7 @@ RUN mkdir .next
 RUN chown nextjs:nodejs .next
 
 # Copy built application and required assets
-COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=builder /app/package.json ./package.json
 
 # Copy all node_modules since we are running standard `npm start`
@@ -60,4 +60,4 @@ ENV HOSTNAME "0.0.0.0"
 
 # Command to run the application
 # Menjalankan sinkronisasi skema database saat container mulai
-CMD ["sh", "-c", "npx prisma db push --accept-data-loss && npm start"]
+CMD ["sh", "-c", "npx prisma db push --accept-data-loss --skip-generate && npm start"]
