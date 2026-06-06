@@ -1,6 +1,6 @@
 "use client"
-import { useState } from "react"
-import { Search, Bell, Mail } from "lucide-react"
+import { useState, useEffect } from "react"
+import { Search, Bell, Mail, Menu, X } from "lucide-react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { markNotificationRead } from "@/app/dashboard/actions"
@@ -16,18 +16,50 @@ export default function TopbarClient({ dbUser, notifications, unreadMessagesCoun
     }
   }
 
+  const toggleSidebar = () => {
+    const wrapper = document.querySelector('.dashboard-wrapper');
+    if (wrapper) {
+      wrapper.classList.toggle('sidebar-open');
+    }
+  }
+
+  // Tutup sidebar jika user menekan sembarang tempat di mobile
+  useEffect(() => {
+    const handleOutsideClick = (e: any) => {
+      if (window.innerWidth <= 768) {
+        const sidebar = document.querySelector('.dashboard-sidebar');
+        const wrapper = document.querySelector('.dashboard-wrapper');
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        if (sidebar && wrapper && !sidebar.contains(e.target) && !menuBtn?.contains(e.target)) {
+          wrapper.classList.remove('sidebar-open');
+        }
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, []);
+
   return (
     <header className="dashboard-topbar" style={{ position: 'relative' }}>
-      <div className="search-bar">
-        <Search size={18} className="search-icon" />
-        <input 
-          type="text" 
-          placeholder="Cari judul artikel..." 
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          onKeyDown={handleSearch}
-        />
-        <kbd className="shortcut-key">↵</kbd>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <button 
+          className="icon-btn mobile-menu-btn" 
+          onClick={toggleSidebar}
+          style={{ display: 'none' }} // Akan dimunculkan via CSS jika perlu, tapi kita akali lewat style inline saja agar cepat
+        >
+          <Menu size={20} />
+        </button>
+        <div className="search-bar">
+          <Search size={18} className="search-icon" />
+          <input 
+            type="text" 
+            placeholder="Cari judul artikel..." 
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            onKeyDown={handleSearch}
+          />
+          <kbd className="shortcut-key">↵</kbd>
+        </div>
       </div>
 
       <div className="topbar-actions">

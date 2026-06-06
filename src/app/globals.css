@@ -767,3 +767,56 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-text-muted);
   margin: 2rem 0;
 }
+
+/* =========================================
+   MOBILE RESPONSIVENESS (MAX-WIDTH: 768PX)
+   ========================================= */
+@media (max-width: 768px) {
+  /* Container & Utilities */
+  .container {
+    padding: 0 1rem;
+  }
+  
+  /* Hero Section */
+  .hero {
+    min-height: 400px;
+    height: 60vh;
+    padding-bottom: 2rem;
+  }
+  .hero-title {
+    font-size: 2rem;
+  }
+  .hero-desc {
+    font-size: 1rem;
+  }
+  
+  /* Article Grid */
+  .article-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    text-align: center;
+  }
+  
+  /* Navbar adjustments handled mostly in JS, but ensuring brand fits */
+  .nav-search {
+    width: 130px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .nav-actions .btn-white {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+  }
+}
