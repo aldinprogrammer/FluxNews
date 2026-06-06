@@ -8,15 +8,22 @@ services:
     container_name: flux_news_app
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "7000:3000" # Kiri 7000 (Server Ubuntu), Kanan 3000 (Next.js)
+    
+    # --- FITUR BARU: BACA OTOMATIS SEMUA ISI .env ---
     env_file:
-      - .env
+      - .env 
+    
     environment:
       - NODE_ENV=production
+      # --- KONEKSI DATABASE (Numpang ke MySQL Utama) ---
+      - DATABASE_URL=mysql://forumuser:passwordrahasia123@192.168.1.24:3306/fluxnews_db
+      # -------------------------------------------------
+      - NEXTAUTH_URL=https://flux.ruangmaju.net
+      - AUTH_TRUST_HOST=true
+      - NEXTAUTH_SECRET=rahasia_super_aman_fluxnews_2024_xyz
+      # (Variabel Mailjet tidak perlu ditulis manual lagi karena sudah diurus oleh env_file di atas)
 
+    # --- FITUR BARU: AMANKAN FOLDER UPLOAD GAMBAR ---
     volumes:
       - ./public/uploads:/app/public/uploads
-
-# Catatan: Kita tidak lagi menggunakan volumes untuk SQLite, 
-# tetapi kita wajib menggunakan volumes untuk folder gambar (uploads)
-# agar gambar tidak terhapus setiap kali server direstart.
