@@ -76,6 +76,12 @@ export default async function ArticlePage({ params }: Props) {
     if (secondHalf === "</p>") secondHalf = "";
   }
 
+  const directLinks = [
+    "https://omg10.com/4/11089204",
+    "https://omg10.com/4/11108367"
+  ];
+  const randomDirectLink = directLinks[Math.floor(Math.random() * directLinks.length)];
+
   return (
     <>
       <Navbar solid={true} />
@@ -108,7 +114,7 @@ export default async function ArticlePage({ params }: Props) {
           relatedArticleTitle={relatedArticle?.title}
           relatedArticleSlug={relatedArticle?.slug}
           relatedArticleExcerpt={relatedArticle?.excerpt || undefined}
-          directLinkUrl="https://omg10.com/4/11089204"
+          directLinkUrl={randomDirectLink}
         />
         
         <hr style={{ margin: '4rem 0', border: 'none', borderTop: '1px solid var(--color-border)' }} />
