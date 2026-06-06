@@ -29,6 +29,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: article.excerpt || undefined,
       type: 'article',
       publishedTime: article.createdAt.toISOString(),
+      images: article.image ? [{ url: article.image }] : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.excerpt || undefined,
+      images: article.image ? [article.image] : [],
     }
   }
 }
