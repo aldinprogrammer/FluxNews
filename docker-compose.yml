@@ -14,5 +14,9 @@ services:
     environment:
       - NODE_ENV=production
 
-# Catatan: Kita tidak lagi menggunakan volumes untuk SQLite karena data sudah tersimpan
-# dengan aman di dalam container MySQL terpisah milik Anda.
+    volumes:
+      - ./public/uploads:/app/public/uploads
+
+# Catatan: Kita tidak lagi menggunakan volumes untuk SQLite, 
+# tetapi kita wajib menggunakan volumes untuk folder gambar (uploads)
+# agar gambar tidak terhapus setiap kali server direstart.
